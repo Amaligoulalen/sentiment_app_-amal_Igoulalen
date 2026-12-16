@@ -33,9 +33,9 @@ for(let i=1;i<=7;i++)el('tp').add(new Option('TP'+i,'TP'+i));
 for(const [name,question] of Object.entries({
 'Chunks':"Quelle est la taille maximale d'un chunk dans le cours ?",
 'ChromaDB':"Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?",
-'MLflow':"Comment lance-t-on l'interface MLflow ?",
+'Streamlit':"Quelle requête POST la page web envoie-t-elle à l'API pour analyser un avis ?",
 'Hors sujet':"Quel est le prix d'un billet d'avion Casablanca-Paris ?"})){
- const b=document.createElement('button');b.textContent=name;b.onclick=()=>{el('q').value=question;el('tp').value='';el('q').focus()};el('examples').append(b);
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{el('q').value=question;el('tp').value=name==='Streamlit'?'TP5':'';el('q').focus()};el('examples').append(b);
 }
 fetch('/v1/rag/stats').then(r=>r.json()).then(s=>el('stats').textContent=(s.local?'● Local':'API distante')+'　·　'+s.modele_llm+'　·　'+s.chunks+' passages').catch(()=>el('stats').textContent='Index indisponible');
 function add(tag,text,parent=result){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}

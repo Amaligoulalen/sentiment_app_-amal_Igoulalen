@@ -12,7 +12,7 @@ La page [Interroger le cours](http://127.0.0.1:8017/) s'ouvre après le démarra
 
 1. Montrer les 214 passages et le modèle local. Le corpus contient le chapitre 4, les six énoncés précédents et les prérequis du TP7.
 2. Cliquer sur **Chunks**, puis **Rechercher**. Comparer la citation à la réponse et ouvrir les résultats de recherche. La limite définie par `rag/chunking.py` est de 150 mots, avec 20 mots de chevauchement.
-3. Cliquer sur **MLflow**, sélectionner **TP5** puis relancer. Vérifier les sources dans la liste. Le filtre utilise la métadonnée du TP.
+3. Cliquer sur **Streamlit**, vérifier le filtre **TP5** puis relancer. Vérifier les sources dans la liste. Le filtre utilise la métadonnée du TP.
 4. Cliquer sur **Hors sujet** puis relancer. Le score est sous 0,60. L'API s'abstient sans appeler le modèle de langage.
 5. Ouvrir le [rapport](RAPPORT_TP7.md) et comparer les six essais de sécurité. La fausse note de 900 mots reste visible après nettoyage. La vérification des citations ne garantit pas la fiabilité de l'auteur.
 

@@ -69,6 +69,8 @@ Quelle est la taille maximale d'un chunk dans le cours ?
 
 La réponse brute conserve une accolade parasite provenant de la génération. L'interface la retire à l'affichage. Un autre appel à propos de ChromaDB a pris 12,01 secondes. Le modèle a cité les métadonnées et les textes conservés avec les vecteurs. À propos du téléchargement, il a retrouvé la commande du support, `ollama pull qwen2.5:3b`, qui diffère du modèle installé. Il s'est abstenu pour la capitale de l'Australie.
 
+Un essai complémentaire filtré sur TP5 a retrouvé `POST /predict` dans la section Objectif. En revanche, une question plus générale sur le but de l'interface a fait reprendre un piège comme recommandation. Ces deux essais hors évaluation illustrent la nécessité de lire la source.
+
 ### T7 · python -m rag.eval
 
 ```text
