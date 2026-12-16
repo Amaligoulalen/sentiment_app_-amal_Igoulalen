@@ -6,6 +6,10 @@
 
 L’API classe les avis en français. En dessous de 60 % de confiance, elle demande une relecture. Le modèle TF-IDF et régression logistique a obtenu un F1 macro de 0,879 sur les 58 avis de test. Le dossier [mlops](mlops/) contient un second exercice à trois classes.
 
+## TP7 · Multi-RAG local
+
+Dans le terminal VS Code du poste préparé, lancer `.\TP7.cmd`. L'[interface locale](http://127.0.0.1:8017/) interroge les documents du cours et affiche les passages retrouvés. Consulter le [guide de démonstration](docs/DEMO_TP7.md) et le [rapport avec les mesures](docs/RAPPORT_TP7.md).
+
 ## Démonstration Windows sur le poste préparé
 
 Double-cliquer sur **DEMO.cmd** et garder la console ouverte. Le lancement ne nécessite ni téléchargement ni Docker. Utiliser **MLFLOW.cmd** pour consulter les expériences locales. Le [guide de présentation](docs/DEMO.md) contient les exemples et commandes de vérification.

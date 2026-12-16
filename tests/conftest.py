@@ -1,3 +1,4 @@
+from importlib.util import find_spec
 from pathlib import Path
 
 import pytest
@@ -13,3 +14,6 @@ def root() -> Path:
 @pytest.fixture(scope="session")
 def cadrage_dir(root: Path) -> Path:
     return root / "docs" / "cadrage"
+
+# L'application TP7 utilise un environnement séparé avec ChromaDB.
+collect_ignore = ["test_rag.py"] if find_spec("chromadb") is None else []

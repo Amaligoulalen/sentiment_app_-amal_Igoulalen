@@ -46,3 +46,9 @@ htmlcov/
 tp2-semaine2/
 tp3-streamlit/
 .kit-work/
+
+.venv-tp7/
+data/chroma*/
+.tp7-local/
+!data/corpus/
+!data/eval/

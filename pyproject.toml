@@ -3,7 +3,7 @@
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-extend-exclude = ["notebooks", "tp2-semaine2", "tp3-streamlit", "sentiment-app", ".kit-work"]
+extend-exclude = ["notebooks", "tp2-semaine2", "tp3-streamlit", "sentiment-app", ".kit-work", ".venv-tp7"]
 
 [tool.ruff.lint]
 # E4, E7, E9, F : erreurs probables ; I : ordre des imports ; B : constructions à risque
@@ -18,6 +18,14 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 module = ["joblib", "joblib.*", "sklearn", "sklearn.*", "pandas", "pandas.*", "uvicorn", "uvicorn.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["rag.*", "llm.*"]
+follow_imports = "skip"
+
+[tool.coverage.run]
+# TP7 runs as a separate application with its own integration suite.
+omit = ["api/rag_main.py", "api/rag_router.py"]
 
 [tool.coverage.report]
 show_missing = true

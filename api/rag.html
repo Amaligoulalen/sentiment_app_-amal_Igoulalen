@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TP7 · Bibliothèque du cours</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#182f34;font:16px/1.55 system-ui,sans-serif}
+main{max-width:940px;padding:24px;margin:auto}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #cbd6cf;justify-content:space-between}b,a{color:#006557}
+small,summary,label,#status{font-size:14px;color:#476368}h1{font:normal clamp(34px,6vw,60px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:42px 0 16px}
+form,article{border:1px solid #d0dad4;border-radius:18px;background:white;padding:20px;margin:20px 0}
+textarea,select,input,button{font:inherit;color:inherit}textarea{width:100%;resize:vertical;border:0;font-size:19px;min-height:90px}
+button,select,input{border:1px solid #cbd6cf;border-radius:10px;background:transparent;padding:8px 12px}
+button,summary{cursor:pointer}button:hover{background:#deeee6}button[type=submit]{background:#006557;color:white;margin-left:auto;padding:11px 22px}
+button:disabled{opacity:.6;cursor:wait}blockquote{margin:12px 0;background:#eef6f2;padding:16px;border-left:3px solid #00846e;white-space:pre-wrap;overflow-wrap:anywhere}
+p{font-size:19px}li{padding:6px}summary{font-weight:bold;margin-top:14px}footer{margin:36px 0;font-size:14px}
+</style>
+<main>
+<header><b>TP 07　/　MULTI-RAG</b><small id="stats">Connexion à l’index…</small></header>
+<h1>Interroger le cours</h1>
+<div class="row" id="examples"></div>
+<form id="ask">
+<textarea aria-label="Votre question" id="q" maxlength="500" minlength="3" required placeholder="Posez une question sur le cours ou les travaux pratiques…"></textarea>
+<div class="row"><label>Corpus <select id="tp"><option value="">Tout le cours</option></select></label>
+<label>Passages <input type="number" min="1" max="10" value="4" required id="k"></label>
+<button type="submit" id="send">Rechercher →</button></div>
+</form>
+<div role="status" id="status">Choisissez un exemple ou écrivez votre propre question.</div>
+<article id="result" hidden></article>
+<footer><a href="/docs">Explorer l’API</a>　·　Une citation confirme la présence du texte dans le corpus. Vérifiez aussi son interprétation.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), result=el('result');
+for(let i=1;i<=7;i++)el('tp').add(new Option('TP'+i,'TP'+i));
+for(const [name,question] of Object.entries({
+'Chunks':"Quelle est la taille maximale d'un chunk dans le cours ?",
+'ChromaDB':"Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?",
+'MLflow':"Comment lance-t-on l'interface MLflow ?",
+'Hors sujet':"Quel est le prix d'un billet d'avion Casablanca-Paris ?"})){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{el('q').value=question;el('tp').value='';el('q').focus()};el('examples').append(b);
+}
+fetch('/v1/rag/stats').then(r=>r.json()).then(s=>el('stats').textContent=(s.local?'● Local':'API distante')+'　·　'+s.modele_llm+'　·　'+s.chunks+' passages').catch(()=>el('stats').textContent='Index indisponible');
+function add(tag,text,parent=result){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+el('ask').onsubmit=async event=>{
+ event.preventDefault();if(el('send').disabled)return;
+ const body={question:el('q').value.trim(),tp:el('tp').value||null,k:Number(el('k').value)};
+ const start=Date.now(),status=el('status');result.hidden=true;result.replaceChildren();el('send').disabled=true;
+ const tick=()=>status.textContent='Recherche et analyse en cours · '+Math.floor((Date.now()-start)/1000)+' s';
+ tick();const timer=setInterval(tick,1000);
+ try{
+ const r=await fetch('/v1/rag/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw Error(r.status===422?'Vérifiez la question et le nombre de passages.':'Vérifiez Ollama et le terminal du serveur.');
+ const data=await r.json(),a=data.answer;
+ status.textContent=(data.llm_appele?'LLM appelé':'Sans appel au LLM')+'　·　'+((Date.now()-start)/1000).toFixed(1)+' s　·　Citations rejetées : '+data.citations_rejetees;
+ add('small',body.question);add('p',a.reponse.replace(/^[}|] +/,'').replaceAll('&#39;',"'").replaceAll('&quot;','"'));
+ add('b',a.hors_corpus?'Réponse non étayée':'Citation vérifiée dans le corpus');
+ for(const c of a.citations){add('blockquote',c.extrait);add('small',c.source+' · '+c.section)}
+ const d=add('details','');add('summary','Résultats de recherche ('+data.sources.length+') · score hybride',d);
+ const list=add('ol','',d);for(const s of data.sources)add('li',s.score.toFixed(2)+' · '+s.source+' — '+s.section,list);
+ result.hidden=false;
+ }catch(e){status.textContent=e.message}finally{clearInterval(timer);el('send').disabled=false}
+}
+</script></html>
