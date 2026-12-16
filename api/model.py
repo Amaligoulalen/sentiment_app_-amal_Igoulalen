@@ -5,9 +5,10 @@ predict() de src/predict.py, qui charge models/sentiment.joblib une seule fois.
 """
 from typing import Literal, TypedDict
 
-from sentiment_app.predict import charger_modele
+from sentiment_app.predict import charger_modele, chemin_modele
 from sentiment_app.predict import predict as _predict
 
+MODEL_PATH = chemin_modele()
 SEUIL_ABSTENTION = 0.60
 
 
@@ -20,7 +21,7 @@ class Prediction(TypedDict):
 class SentimentClassifier:
     """Enveloppe du modèle TP2 avec l'interface attendue par l'API."""
 
-    model_name = "tfidf-logreg (TP2, models/sentiment.joblib)"
+    model_name = f"tfidf-logreg (TP2, {MODEL_PATH.name})"
 
     def __init__(self) -> None:
         charger_modele()  # échoue immédiatement si le joblib manque : on ne démarre pas sans modèle
