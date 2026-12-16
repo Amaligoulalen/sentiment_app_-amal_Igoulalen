@@ -13,3 +13,4 @@ Quand le modèle hésite, l'API renvoie `INDETERMINE` et l'interface indique qu'
 ## 3. Que voit l'utilisateur quand l'API tombe ? Et le fichier `data/avis_exemple.csv` : combien d'avis partent vers un humain ?
 
 Si l'API tombe, l'utilisateur reçoit un message lisible indiquant de lancer `uvicorn api.main:app`. Le fichier d'exemple est traité par lots et les réponses incertaines sont comptées séparément pour être vérifiées.
+Sur les six lignes testées, trois sont positives, deux négatives et une part vers un humain. Les deux graphiques montrent les verdicts et les tranches de confiance.

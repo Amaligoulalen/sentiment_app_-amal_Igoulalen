@@ -22,7 +22,7 @@
 
 ## 4. Jeu d'or
 
-- Bilan : 11 avis justes, 7 abstentions et 2 erreurs franches sur le jeu d'or.
+- Bilan : 13 avis justes, 7 abstentions et aucune erreur franche sur le jeu d'or.
 - Le modèle sait signaler une partie de ses incertitudes, mais les avis ambigus restent à surveiller par un humain.
 
 ## 5. Outils statiques
