@@ -10,6 +10,10 @@ from sentiment_app.predict import predict as _predict
 
 MODEL_PATH = chemin_modele()
 SEUIL_ABSTENTION = 0.60
+ETIQUETTES: dict[str, Literal["POSITIVE", "NEGATIVE"]] = {
+    "positive": "POSITIVE",
+    "negative": "NEGATIVE",
+}
 
 
 class Prediction(TypedDict):
@@ -24,13 +28,15 @@ class SentimentClassifier:
     model_name = f"tfidf-logreg (TP2, {MODEL_PATH.name})"
 
     def __init__(self) -> None:
-        charger_modele()  # échoue immédiatement si le joblib manque : on ne démarre pas sans modèle
+        classes = getattr(charger_modele(), "classes_", ())
+        if len(classes) != len(ETIQUETTES) or set(classes) != set(ETIQUETTES):
+            raise ValueError(f"Classes inattendues pour le modèle binaire : {classes}")
 
     def predict(self, text: str) -> Prediction:
         """Renvoie le verdict, la confiance et un aperçu du texte."""
         r = _predict(text)  # lève ValueError si le texte est vide
         score = float(r["score"])
-        label = r["label"].upper()
+        label = ETIQUETTES[r["label"]]
         verdict: Literal["POSITIVE", "NEGATIVE", "INDETERMINE"] = (
             "INDETERMINE" if score < SEUIL_ABSTENTION else label
         )

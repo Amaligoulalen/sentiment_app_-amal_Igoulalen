@@ -31,7 +31,7 @@ stages:
       nfiles: 2
     - path: src/train.py
       hash: md5
-      md5: 372059f78eb1e5626dceaa7fbd2df42f
+      md5: fa2145ae9a061480e3306044fd706146
       size: 4194
     params:
       params.yaml:

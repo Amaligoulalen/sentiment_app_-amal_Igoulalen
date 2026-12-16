@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pour importer ui
 import pandas as pd
 import streamlit as st
 
-from ui import client
+from ui import client, graphiques
 
 st.set_page_config(page_title="Analyse de sentiment")
 st.title("Analyse de sentiment des avis")
@@ -53,5 +53,12 @@ with onglet_lot:
             avis["confiance"] = [r.score for r in reponses]
             st.dataframe(avis, use_container_width=True)
             st.write(client.resumer(reponses))
+            gauche, droite = st.columns(2)
+            with gauche:
+                st.subheader("Verdicts")
+                st.bar_chart(graphiques.repartition(reponses), color="#117970")
+            with droite:
+                st.subheader("Confiance")
+                st.bar_chart(graphiques.histogramme_confiances(reponses), color="#375BA5")
             st.download_button("Télécharger les résultats", avis.to_csv(index=False),
                                file_name="resultats.csv", mime="text/csv")

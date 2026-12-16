@@ -63,3 +63,17 @@ def test_panne_du_modele_repond_500(monkeypatch, exception):
         reponse = client.post("/predict", json={"text": "avis valide"})
     assert reponse.status_code == 500
     assert "bug interne" not in reponse.text
+
+
+def test_classes_inattendues_refusent_le_demarrage(monkeypatch):
+    from types import SimpleNamespace
+
+    from fastapi.testclient import TestClient
+
+    from api import model
+    from api.main import app
+
+    autre = SimpleNamespace(classes_=["positif", "negatif", "neutre"])
+    monkeypatch.setattr(model, "charger_modele", lambda: autre)
+    with pytest.raises(ValueError, match="Classes inattendues"), TestClient(app):
+        pytest.fail("Une API binaire ne doit pas charger un modèle à trois classes")

@@ -14,12 +14,12 @@ le choix du modèle se fait sur une validation distincte (voir README).
 import argparse
 import json
 import os
+from importlib.metadata import version
 from pathlib import Path
 
 import joblib
 import mlflow
 import mlflow.sklearn
-from importlib.metadata import version
 import pandas as pd
 import yaml
 from sklearn.feature_extraction.text import TfidfVectorizer
