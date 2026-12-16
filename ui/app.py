@@ -40,7 +40,11 @@ with onglet_avis:
 with onglet_lot:
     fichier = st.file_uploader("Fichier CSV avec une colonne text", type="csv")
     if fichier is not None:
-        avis = pd.read_csv(fichier)
+        try:
+            avis = pd.read_csv(fichier, keep_default_na=False)
+        except (UnicodeDecodeError, pd.errors.ParserError, pd.errors.EmptyDataError):
+            st.error("Fichier illisible. Choisissez un CSV UTF-8 avec une colonne text.")
+            st.stop()
         if "text" not in avis.columns:
             st.error("Colonne text absente du fichier.")
         else:
