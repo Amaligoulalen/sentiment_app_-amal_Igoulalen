@@ -49,7 +49,7 @@ def main():
         services.append(subprocess.Popen([
             sys.executable, "-m", "streamlit", "run", "ui/app.py",
             "--server.address", HOST, "--server.port", "8516",
-            "--server.headless=true", "--browser.gatherUsageStats=false",
+            "--global.developmentMode=false", "--server.headless=true", "--browser.gatherUsageStats=false",
         ]))
         attendre(UI + "/_stcore/health", services[1])
         services.append(subprocess.Popen([
